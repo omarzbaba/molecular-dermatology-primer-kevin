@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecular Pathology · A Primer with a Dermatology Lens · for Kevin</title>
+<meta name="theme-color" content="#0b2545">
+<style>
+:root{
+  --navy:#0b2545; --navy2:#13315c; --navy3:#1f4e8c; --ink:#0b2545; --text:#1c2733; --muted:#5a6878;
+  --bg:#ffffff; --panel:#f4f7fb; --line:#d7e0ec; --accent:#1f4e8c; --good:#1d7a4f; --bad:#a33a3a; --warn:#8a6100;
+  --clue:#fdf8ec; --clueline:#d9c38a;
+}
+body.dark{
+  --ink:#e8eef7; --text:#dfe7f1; --muted:#9fb0c4; --bg:#0a1628; --panel:#10213a; --line:#23395a; --accent:#8db4ea;
+  --good:#5fc99a; --bad:#ef8a8a; --warn:#e8c26a; --clue:#1b2a40; --clueline:#5d6f8a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+header.top .brand{font-weight:700;letter-spacing:.2px;white-space:nowrap}
+header.top .brand small{font-weight:400;opacity:.8;margin-left:6px}
+header.top .sp{flex:1}
+header.top button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}
+header.top button:hover{background:rgba(255,255,255,.12)}
+#caseBtn{border-color:#d9c38a;color:#fff}
+#caseBtn b{color:#f3dc9b}
+.wrap{display:flex;max-width:1280px;margin:0 auto}
+nav.side{width:250px;flex:none;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow:auto;padding:18px 10px 40px 18px;border-right:1px solid var(--line)}
+nav.side h4{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:18px 8px 6px}
+nav.side a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px}
+nav.side a:hover,nav.side a.active{background:var(--panel)}
+nav.side a .n{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);width:20px}
+nav.side a .dot{margin-left:auto;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line)}
+nav.side a.done .dot{background:var(--good);border-color:var(--good)}
+main{flex:1;min-width:0;padding:24px 34px 80px}
+section.stop{padding:26px 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);font-weight:700}
+h1{color:var(--ink);font-size:34px;line-height:1.2;margin:6px 0 10px}
+h2{color:var(--ink);font-size:26px;margin:4px 0 12px}
+h3{color:var(--ink);font-size:18px;margin:22px 0 8px}
+p.lead{font-size:18px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;border-radius:16px;padding:30px 30px 26px;margin-bottom:8px}
+.hero h1{color:#fff}
+.hero p{color:#e6eefa}
+.hero .meta{opacity:.85;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 6px;color:var(--ink)}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+.pit{border-left:4px solid var(--bad);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.pit b:first-child{color:var(--bad)}
+.pearl{border-left:4px solid var(--good);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.pearl b:first-child{color:var(--good)}
+.derm{border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin:14px 0;background:transparent}
+.derm .tag{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;color:var(--accent)}
+details.deeper{border:1.5px dashed var(--line);border-radius:12px;padding:8px 14px;margin:14px 0}
+details.deeper summary{cursor:pointer;font-weight:600;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:var(--ink);font-weight:600}
+.tablewrap{overflow-x:auto}
+.check{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:22px 0 6px}
+.check .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:700}
+.check .q{font-weight:600;color:var(--ink);margin:6px 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;cursor:pointer}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{border-color:var(--good);background:rgba(29,122,79,.09)}
+.opts button.wrong{border-color:var(--bad);background:rgba(163,58,58,.08)}
+.why{margin-top:10px;font-size:15px}
+.cluebox{margin-top:14px;background:var(--clue);border:1px solid var(--clueline);border-radius:12px;padding:12px 16px}
+.cluebox .t{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;color:var(--warn)}
+.done-row{margin-top:16px;display:flex;gap:10px;align-items:center}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+body.dark .btn{background:var(--navy3)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.rings{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.ring{display:flex;align-items:center;gap:10px;width:260px}
+.ring svg{flex:none}
+.ring span{font-size:14px}
+/* DNA demo */
+.dnademo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.dnademo svg{width:100%;height:auto;max-height:200px}
+.dnademo input[type=range]{width:100%}
+/* case file drawer */
+#drawer{position:fixed;top:0;right:-440px;width:420px;max-width:92vw;height:100vh;background:var(--bg);border-left:2px solid var(--clueline);z-index:50;transition:right .25s;overflow:auto;padding:20px 20px 60px;box-shadow:-6px 0 24px rgba(0,0,0,.15)}
+#drawer.open{right:0}
+#drawer h3{margin-top:0}
+.clueitem{border:1px solid var(--clueline);background:var(--clue);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.clueitem.locked{opacity:.55;background:transparent;border-style:dashed}
+.clueitem .h{font-weight:700;color:var(--warn);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+/* search */
+#search{position:fixed;inset:0;background:rgba(5,15,30,.55);display:none;z-index:60;align-items:flex-start;justify-content:center;padding-top:10vh}
+#search.open{display:flex}
+#search .box{background:var(--bg);width:640px;max-width:94vw;border-radius:14px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#search input{width:100%;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+#sres{max-height:55vh;overflow:auto;margin-top:8px}
+#sres a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text)}
+#sres a:hover,#sres a.sel{background:var(--panel)}
+#sres small{color:var(--muted)}
+/* atlas, glossary, bank */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.toolbar input{flex:1;min-width:200px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;background:var(--bg);color:var(--text);cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+body.dark .chip.on{background:var(--navy3)}
+.atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.atlas .card .g{font-weight:700;color:var(--ink)}
+.gl dt{font-weight:700;color:var(--ink);margin-top:10px}
+.gl dt.core::after{content:"core";font-size:10px;text-transform:uppercase;letter-spacing:1px;background:var(--navy);color:#fff;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+.gl dd{margin:2px 0 0 0}
+.qb .card{margin:12px 0}
+.qb .ans{display:none;margin-top:10px}
+.qb .card.shown .ans{display:block}
+.counter{font-size:14px;color:var(--muted)}
+.caselab .step{display:none;margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+.caselab .step.show{display:block}
+.reveal{border:2px solid var(--clueline);background:var(--clue);border-radius:16px;padding:18px 20px;margin:18px 0;display:none}
+.reveal.show{display:block}
+footer{padding:30px 34px 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);max-width:1280px;margin:0 auto}
+@media (max-width:900px){nav.side{display:none}main{padding:18px}}
+@media print{header.top,nav.side,#drawer,#search{display:none!important}details.deeper{border:none}details.deeper>*{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Molecular Pathology · A Primer <small>with a dermatology lens</small></div>
+  <div class="sp"></div>
+  <button id="caseBtn" title="Open the case file">Case file <b id="clueCount">0/9</b></button>
+  <button id="searchBtn" title="Search (Ctrl or Cmd + K)">Search</button>
+  <button id="themeBtn" title="Switch light or dark">Dark</button>
+</header>
+
+<div class="wrap">
+<nav class="side" id="nav">
+  <h4>The rotation</h4>
+  <a href="#s00"><span class="n">00</span>Start here<span class="dot"></span></a>
+  <a href="#s01"><span class="n">01</span>Read the language<span class="dot"></span></a>
+  <a href="#s02"><span class="n">02</span>Protect the specimen<span class="dot"></span></a>
+  <a href="#s03"><span class="n">03</span>Amplify<span class="dot"></span></a>
+  <a href="#s04"><span class="n">04</span>Sequence<span class="dot"></span></a>
+  <a href="#s05"><span class="n">05</span>Chromosomes<span class="dot"></span></a>
+  <a href="#s06"><span class="n">06</span>Interpret<span class="dot"></span></a>
+  <a href="#s07"><span class="n">07</span>In cancer of the skin<span class="dot"></span></a>
+  <a href="#s08"><span class="n">08</span>Beyond cancer<span class="dot"></span></a>
+  <a href="#s09"><span class="n">09</span>Wrap-up and the reveal<span class="dot"></span></a>
+  <h4>On your own</h4>
+  <a href="#sA"><span class="n">A</span>Case lab<span class="dot"></span></a>
+  <a href="#sB"><span class="n">B</span>Question bank<span class="dot"></span></a>
+  <a href="#sC"><span class="n">C</span>Biomarker atlas<span class="dot"></span></a>
+  <a href="#sD"><span class="n">D</span>Reference tables<span class="dot"></span></a>
+  <a href="#sE"><span class="n">E</span>Glossary<span class="dot"></span></a>
+</nav>
+
+<main>
+
+<!-- ============ 00 ============ -->
+<section class="stop" id="s00" data-stop="00">
+  <div class="hero">
+    <div class="kicker" style="color:#c9d9f2">00 · Start here</div>
+    <h1>Welcome, Kevin.</h1>
+    <p class="lead">In about ninety minutes you will be able to choose a molecular test, protect the specimen for it, and read the report that comes back. You are headed toward dermatology, so every stop carries a skin thread: melanoma, Spitz tumors, cutaneous lymphoma, the inherited skin syndromes, and the drugs that change what you do in clinic.</p>
+    <p class="meta">A primer for the rotation · about 90 minutes · the "Go deeper" drawers are optional</p>
+  </div>
+
+  <div class="derm" style="border-color:var(--clueline);background:var(--clue)">
+    <div class="tag" style="color:var(--warn)">The twist</div>
+    <p style="margin:6px 0 0">A patient file runs underneath this primer. Her name is Ms. R. Every checkpoint you answer unlocks one clue in the <b>case file</b> (top right). Collect all nine, then make the call in Stop 09. The test that matters most in her chart is not the one anybody ordered. See if you can spot it before the reveal.</p>
+  </div>
+
+  <h3>The one idea</h3>
+  <p>DNA (deoxyribonucleic acid) is two strands that pair base to base: A with T, C with G. Heat pulls the strands apart; cooling lets complementary strands find each other again. Almost every test in this primer, PCR (polymerase chain reaction), FISH (fluorescence in situ hybridization), sequencing, is built on that one fact. Drag the slider.</p>
+  <div class="dnademo">
+    <svg id="dna" viewBox="0 0 720 170" aria-label="DNA strands that separate as temperature rises"></svg>
+    <label for="temp"><b>Temperature: <span id="tval">37</span> °C</b> · <span id="tnote">Double stranded. Bases are paired.</span></label>
+    <input id="temp" type="range" min="20" max="98" value="37">
+  </div>
+
+  <h3>What a molecular test can answer about skin</h3>
+  <div class="grid2">
+    <div class="card"><h4>Is it malignant?</h4>Copy number tests (FISH, microarray) help when a melanocytic lesion is ambiguous under the microscope.</div>
+    <div class="card"><h4>What drives it?</h4>BRAF V600E in melanoma opens targeted therapy. COL1A1::PDGFB defines dermatofibrosarcoma protuberans.</div>
+    <div class="card"><h4>Is it one clone?</h4>T-cell receptor (TCR) gene rearrangement testing supports mycosis fungoides.</div>
+    <div class="card"><h4>Is a virus there?</h4>Herpes simplex virus (HSV) and varicella zoster virus (VZV) PCR from a vesicle; Merkel cell polyomavirus (MCPyV) in Merkel cell carcinoma.</div>
+    <div class="card"><h4>Was the patient born with it?</h4>Germline testing for familial melanoma, Gorlin syndrome, epidermolysis bullosa.</div>
+    <div class="card"><h4>Will this drug hurt?</h4>HLA (human leukocyte antigen) typing before carbamazepine, allopurinol or dapsone; TPMT and NUDT15 before azathioprine.</div>
+  </div>
+
+  <h3>Eight objectives</h3>
+  <p>Each ring fills when you finish its stop. They track the American Board of Pathology molecular content, bent toward skin.</p>
+  <div class="rings" id="rings"></div>
+  <div class="done-row"><button class="btn" data-done="00">Mark Stop 00 done</button></div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section class="stop" id="s01" data-stop="01">
+  <div class="kicker">01 · Read the language</div>
+  <h2>Genes, variants, and the sun's fingerprint</h2>
+  <p>DNA is transcribed to RNA (ribonucleic acid), and RNA is translated to protein. The coding parts of a gene are exons; introns are cut out. A variant is any change from the reference sequence. "Mutation" is the older word; reports now say "variant" and then classify it.</p>
+
+  <h3>Six ways a gene breaks, plus one skin favorite</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Kind</th><th>What happens</th><th>Skin example</th></tr>
+    <tr><td>Missense</td><td>One amino acid swapped for another</td><td>BRAF V600E: valine at codon 600 becomes glutamate; the kinase is switched on</td></tr>
+    <tr><td>Nonsense</td><td>Early stop codon, short protein</td><td>PTCH1 truncating variants in Gorlin syndrome</td></tr>
+    <tr><td>Frameshift</td><td>Insertion or deletion not divisible by three shifts the reading frame</td><td>CDKN2A frameshifts in familial melanoma</td></tr>
+    <tr><td>Splice site</td><td>Exon skipped or intron kept</td><td>COL7A1 splice variants in dystrophic epidermolysis bullosa</td></tr>
+    <tr><td>Copy number change</td><td>Whole segments gained or lost</td><td>CDKN2A deletion at 9p21; CCND1 amplification in acral melanoma</td></tr>
+    <tr><td>Structural (fusion)</td><td>Two genes joined</td><td>COL1A1::PDGFB in DFSP (dermatofibrosarcoma protuberans); ALK, ROS1, NTRK fusions in Spitz tumors</td></tr>
+    <tr><td><b>Promoter</b></td><td>The switch upstream of the gene is altered, so the gene is over-expressed</td><td>TERT promoter variants, among the most common noncoding changes in cutaneous melanoma</td></tr>
+  </table></div>
+  <p>The double colon in "COL1A1::PDGFB" is the current way to write a fusion; you will still see the older hyphen.</p>
+
+  <div class="derm"><div class="tag">Dermatology thread · the UV signature</div>
+    <p style="margin:6px 0 0">Ultraviolet (UV) light welds neighboring pyrimidines together. When the cell copies past the damage, it tends to write C&gt;T at two adjacent pyrimidines, sometimes CC&gt;TT. That pattern is a fingerprint. Sun-exposed cutaneous melanoma and cutaneous squamous cell carcinoma carry some of the highest tumor mutational burdens (TMB) of any cancer, which means more abnormal proteins for T cells to see. That is a big part of why these tumors answer to immunotherapy. Acral and mucosal melanomas lack the fingerprint and are driven more by copy number changes.</p></div>
+
+  <h3>Germline, somatic, mosaic</h3>
+  <p><b>Germline</b> variants are in the egg or sperm, so they are in every cell and can be passed on. <b>Somatic</b> variants arise later, in one cell and its descendants, such as a tumor. <b>Mosaic</b> variants arise early in development, so a patch of the body carries them. In skin you can see mosaicism: lesions that follow the lines of Blaschko trace the migration paths of embryonic cells.</p>
+
+  <h3>Gas pedals and brakes</h3>
+  <div class="grid2">
+    <div class="card"><h4>Oncogenes (gas pedals)</h4>One activated copy is enough. BRAF, NRAS, HRAS, KIT, GNAQ, GNA11. Usually hotspot missense variants or fusions.</div>
+    <div class="card"><h4>Tumor suppressors (brakes)</h4>Both copies must fail (Knudson's two hits). CDKN2A, PTEN, NF1, TP53, PTCH1, BAP1. Usually truncating variants or deletions.</div>
+  </div>
+  <p>Inherited cancer syndromes almost always involve brakes: the patient is born with one hit, and every cell is one event away from losing control.</p>
+
+  <h3>Inheritance, through the skin</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Pattern</th><th>Examples</th></tr>
+    <tr><td>Autosomal dominant</td><td>Gorlin syndrome (PTCH1), neurofibromatosis type 1 (NF1), tuberous sclerosis (TSC1, TSC2), familial melanoma (CDKN2A), BAP1 tumor predisposition syndrome</td></tr>
+    <tr><td>Autosomal recessive</td><td>Xeroderma pigmentosum (nucleotide excision repair genes), oculocutaneous albinism, recessive dystrophic epidermolysis bullosa (COL7A1)</td></tr>
+    <tr><td>X-linked recessive</td><td>X-linked ichthyosis (STS)</td></tr>
+    <tr><td>X-linked dominant</td><td>Incontinentia pigmenti (IKBKG), usually lethal in males</td></tr>
+    <tr><td>Somatic mosaic</td><td>McCune-Albright syndrome (GNAS), Sturge-Weber syndrome and port-wine stains (GNAQ), segmental neurofibromatosis</td></tr>
+  </table></div>
+
+  <div class="pit"><b>Pitfall.</b> The same gene can be germline in one patient and somatic in another. NF1 is the germline cause of neurofibromatosis type 1 and a common somatic driver in desmoplastic melanoma. The gene name alone never tells you whether family members are at risk.</div>
+
+  <details class="deeper"><summary>Go deeper: why CDKN2A matters so much in skin</summary>
+    <p>CDKN2A sits at chromosome 9p21 and encodes two proteins from overlapping reading frames: p16INK4a, which holds the cell cycle at the G1 checkpoint through the retinoblastoma protein, and p14ARF, which stabilizes p53. One deletion can knock out both brakes at once. That is why 9p21 loss shows up in melanoma FISH panels, why p16 immunohistochemistry is used on melanocytic lesions, and why germline CDKN2A variants are the best known cause of familial melanoma.</p>
+  </details>
+
+  <div class="check" data-cp="1" data-answer="b">
+    <div class="lbl">Checkpoint 1</div>
+    <div class="q">A melanoma from the forearm of a 64-year-old landscaper shows many C&gt;T changes at neighboring pyrimidines. What does that pattern tell you?</div>
+    <div class="opts">
+      <button data-opt="a">The melanoma is inherited</button>
+      <button data-opt="b">The tumor carries a UV damage signature</button>
+      <button data-opt="c">The sample is contaminated</button>
+      <button data-opt="d">A virus drove the tumor</button>
+    </div>
+    <div class="why" hidden>C&gt;T at dipyrimidines is the UV signature. It says how the DNA was damaged, not whether the patient inherited risk. It also predicts a high mutational burden.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="01">Mark Stop 01 done</button></div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="stop" id="s02" data-stop="02">
+  <div class="kicker">02 · Protect the specimen</div>
+  <h2>The best test fails on a bad sample</h2>
+  <p>Most molecular errors start before the lab touches the specimen. Skin makes this harder because biopsies are small: a 3 or 4 mm punch or a shave may be all the tissue that will ever exist.</p>
+
+  <h3>Choose the container</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Specimen</th><th>Container</th><th>Why</th></tr>
+    <tr><td>Routine skin biopsy (histology, and most later molecular tests)</td><td>10% neutral buffered formalin</td><td>Makes FFPE (formalin-fixed, paraffin-embedded) tissue. DNA survives well enough for PCR, NGS (next-generation sequencing) and FISH</td></tr>
+    <tr><td>Direct immunofluorescence for blistering disease or lupus</td><td>Michel's transport medium, or saline-moistened gauze for quick delivery</td><td>Formalin destroys the antigens the test needs</td></tr>
+    <tr><td>Germline DNA from blood</td><td>EDTA (ethylenediaminetetraacetic acid) tube, lavender top</td><td>EDTA blocks DNA-cutting enzymes. Heparin inhibits PCR</td></tr>
+    <tr><td>Germline DNA when blood will not represent the patient</td><td>Saliva, buccal swab, or cultured skin fibroblasts</td><td>After an allogeneic stem cell transplant or with a blood cancer, blood DNA is not the patient's own germline</td></tr>
+    <tr><td>Suspected mosaic skin disorder</td><td>Biopsy of affected skin</td><td>The variant may be absent from blood entirely</td></tr>
+    <tr><td>Viral PCR from a vesicle</td><td>Swab of the unroofed base in viral transport medium</td><td>The virus lives in the cells at the base</td></tr>
+  </table></div>
+
+  <div class="pit"><b>Pitfall.</b> A bullous pemphigoid biopsy dropped into formalin cannot have direct immunofluorescence. There is no rescue; the patient needs another biopsy.</div>
+
+  <h3>Fixation and processing</h3>
+  <p>Formalin cross-links DNA and slowly fragments it. Too long in formalin, or too little, and the DNA is short and damaged. Acid decalcification (used on bone) shreds DNA; EDTA-based decalcification spares it. Each deeper level cut from a tiny skin block uses up tissue, so tell the pathologist early if molecular testing may follow.</p>
+
+  <h3>Enrich the tumor</h3>
+  <p>The pathologist marks the tumor on a slide and estimates tumor percentage. The lab scrapes only that area (macrodissection). Inflammatory cells, normal skin and melanophages dilute the tumor DNA. Every number on the report depends on that estimate, as you will see in Stop 06.</p>
+
+  <div class="derm"><div class="tag">Dermatology thread · melanin fights PCR</div>
+    <p style="margin:6px 0 0">Melanin co-purifies with DNA and blocks the polymerase. Heavily pigmented melanomas fail amplification more often, especially for longer DNA fragments. Labs counter with inhibitor-removal cleanup columns, bovine serum albumin (BSA), dilution, and short amplicons (Frouin et al., PLoS ONE 2016; Vicente et al., Histol Histopathol 2019).</p></div>
+
+  <div class="check" data-cp="2" data-answer="a">
+    <div class="lbl">Checkpoint 2</div>
+    <div class="q">A melanocytic lesion is heavily pigmented and the marked area is about 40% tumor. What should the molecular lab plan for first?</div>
+    <div class="opts">
+      <button data-opt="a">Melanin inhibiting PCR, so add a cleanup step and use short amplicons</button>
+      <button data-opt="b">RNA degradation, so freeze the block</button>
+      <button data-opt="c">HPV contamination from the skin surface</button>
+      <button data-opt="d">Nothing; pigment does not affect molecular tests</button>
+    </div>
+    <div class="why" hidden>Melanin is a known PCR inhibitor. The 40% tumor estimate also matters: write it down, because it becomes the key to reading variant allele fractions later.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="02">Mark Stop 02 done</button></div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="stop" id="s03" data-stop="03">
+  <div class="kicker">03 · Amplify</div>
+  <h2>PCR: copy one piece of DNA a billion times</h2>
+  <p>PCR repeats three steps: <b>denature</b> (about 95 °C, strands separate), <b>anneal</b> (primers bind their complementary targets as the mix cools), <b>extend</b> (polymerase builds new strands). Each cycle roughly doubles the target, so 30 cycles turn one copy into about a billion.</p>
+
+  <div class="grid2">
+    <div class="card"><h4>RT-PCR</h4>Reverse transcription PCR copies RNA into DNA first. Used for fusion transcripts and RNA viruses. Gene expression profiling tests for melanoma run on RT-PCR.</div>
+    <div class="card"><h4>Real-time PCR</h4>A fluorescent signal rises as product builds. The Ct (cycle threshold) is the cycle where signal crosses the line. <b>Lower Ct means more starting target.</b></div>
+    <div class="card"><h4>Allele-specific PCR</h4>Primers that only amplify the variant allele. Rapid BRAF V600 tests in melanoma work this way.</div>
+    <div class="card"><h4>Fragment analysis</h4>PCR products sized by capillary electrophoresis. This is how clonality testing is read.</div>
+  </div>
+
+  <div class="derm"><div class="tag">Dermatology thread · is this rash a lymphoma?</div>
+    <p style="margin:6px 0 0">Every T cell rearranges its T-cell receptor genes (TCRG, TCRB) in its own way, so a normal population of T cells gives a smooth bell curve of PCR product sizes. A clone gives one tall peak. In early mycosis fungoides, histology can look like eczema, so clonality testing helps. The strongest support is the <b>same clone in two separate skin sites</b>, or in skin and blood.</p></div>
+
+  <div class="pit"><b>Pitfall.</b> A clonal T-cell peak is not a diagnosis of lymphoma. Biopsies with very few T cells can produce a "pseudoclonal" peak, and some benign inflammatory dermatoses contain clonal T cells. Clonality supports, never replaces, the clinical picture and histology.</div>
+
+  <h3>Infection</h3>
+  <p>HSV-1, HSV-2 and VZV PCR from a vesicle is faster and more sensitive than viral culture. A low Ct says lots of virus. Contamination control matters more than anywhere else in the lab: PCR is so sensitive that a trace of product from yesterday's run can make today's negative look positive, which is why labs separate pre-PCR and post-PCR rooms and run negative controls.</p>
+
+  <div class="check" data-cp="3" data-answer="c">
+    <div class="lbl">Checkpoint 3</div>
+    <div class="q">TCR gamma PCR on a patch biopsy from the left buttock shows a clonal peak. Which finding most strengthens the case for mycosis fungoides?</div>
+    <div class="opts">
+      <button data-opt="a">A very high peak height</button>
+      <button data-opt="b">A low Ct value</button>
+      <button data-opt="c">The same-size clonal peak in a second biopsy from the right thigh</button>
+      <button data-opt="d">A polyclonal pattern in the blood</button>
+    </div>
+    <div class="why" hidden>An identical clone at two separate sites is the classic support. Peak height and Ct do not distinguish a true lymphoma clone from a reactive or pseudoclonal one.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="03">Mark Stop 03 done</button></div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="stop" id="s04" data-stop="04">
+  <div class="kicker">04 · Sequence</div>
+  <h2>Reading the letters</h2>
+  <div class="grid2">
+    <div class="card"><h4>Sanger sequencing</h4>One fragment at a time, read as a chromatogram. Gold standard for confirming a single known variant. Needs the variant in roughly 15 to 20% of the DNA to be seen.</div>
+    <div class="card"><h4>Next-generation sequencing</h4>Millions of fragments read in parallel. Panels of dozens to hundreds of genes from one small sample. Detects variants down to a few percent of reads.</div>
+  </div>
+
+  <h3>The NGS workflow</h3>
+  <p>Extract DNA (and sometimes RNA) → fragment it → capture or amplify the genes on the panel → attach barcodes and adapters (the "library") → sequence → align reads to the reference genome → call variants → filter and classify → write the report. RNA-based panels are better at catching fusions, which matters for Spitz tumors.</p>
+
+  <h3>Variant allele fraction</h3>
+  <p>VAF (variant allele fraction) is the percentage of reads at a position that carry the variant. If 21 of 100 reads at BRAF codon 600 show V600E, the VAF is 21%. VAF is the most useful number on an NGS report you will learn to reason with, because it can tell you whether a variant is likely in the tumor alone or in every cell. Keep that thought; you will need it.</p>
+
+  <div class="derm"><div class="tag">Dermatology thread · melanoma is not one disease</div>
+    <p style="margin:6px 0 0">The Cancer Genome Atlas (TCGA) sorted cutaneous melanoma into four genomic groups (Cell, 2015): <b>BRAF</b> hotspot (about half of cases), <b>RAS</b> hotspot (mostly NRAS, about a quarter), <b>NF1</b> loss, and <b>triple wild-type</b>, which is enriched for KIT alterations. Where the melanoma arises changes the drivers:</p>
+    <div class="tablewrap"><table>
+      <tr><th>Type</th><th>Typical drivers</th></tr>
+      <tr><td>Intermittently sun-exposed skin (trunk, younger adults)</td><td>BRAF V600E most often; TERT promoter</td></tr>
+      <tr><td>Chronically sun-damaged skin, desmoplastic melanoma</td><td>NF1 loss, NRAS, very high mutational burden</td></tr>
+      <tr><td>Acral (palms, soles, nail unit) and mucosal</td><td>KIT, copy number changes such as CCND1 amplification; few UV variants</td></tr>
+      <tr><td>Uveal (eye)</td><td>GNAQ or GNA11; BAP1 loss and monosomy 3 mark high metastatic risk</td></tr>
+      <tr><td>Spitz tumors</td><td>Kinase fusions (ROS1, NTRK1, ALK, BRAF, RET, MET, MAP3K8) or HRAS mutation</td></tr>
+    </table></div></div>
+
+  <div class="pit"><b>Pitfall.</b> A "BRAF negative" result from a hotspot test means codon 600 was normal at that test's detection limit. It does not exclude non-V600 BRAF variants, BRAF fusions, or a sample with too little tumor.</div>
+
+  <details class="deeper"><summary>Go deeper: V600E versus V600K</summary>
+    <p>Most BRAF V600 variants in melanoma are V600E; V600K is the next most common, and is seen more in older patients with chronic sun damage. Both respond to BRAF plus MEK inhibitors. A test designed only for V600E can miss V600K, so ask which variants an assay covers.</p>
+  </details>
+
+  <div class="check" data-cp="4" data-answer="a">
+    <div class="lbl">Checkpoint 4</div>
+    <div class="q">An NGS panel reports BRAF V600E at a VAF of 21% in a sample that is 40% tumor. Is that consistent with a heterozygous somatic variant in the tumor cells?</div>
+    <div class="opts">
+      <button data-opt="a">Yes. 40% tumor × 50% of alleles in each tumor cell ≈ 20%</button>
+      <button data-opt="b">No. A somatic variant should be near 50%</button>
+      <button data-opt="c">No. A somatic variant should be near 100%</button>
+      <button data-opt="d">VAF cannot be interpreted without RNA</button>
+    </div>
+    <div class="why" hidden>If 40% of cells are tumor and each tumor cell has one variant copy out of two, the expected VAF is about 0.40 × 0.50 = 20%. Hold on to this arithmetic.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="04">Mark Stop 04 done</button></div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="stop" id="s05" data-stop="05">
+  <div class="kicker">05 · Chromosomes</div>
+  <h2>Zooming out: counting pieces of chromosomes</h2>
+  <div class="grid2">
+    <div class="card"><h4>Karyotype</h4>Dividing cells, stained chromosomes, read under the microscope. Needs fresh living cells. Sees large changes across the whole genome.</div>
+    <div class="card"><h4>FISH</h4>Fluorescent probes bind specific loci on a slide, including FFPE tissue. You count signals in each nucleus: gains, losses, and fusions.</div>
+    <div class="card"><h4>Chromosomal microarray</h4>Measures copy number across the genome. SNP (single nucleotide polymorphism) arrays also detect copy-neutral loss of heterozygosity.</div>
+  </div>
+
+  <div class="derm"><div class="tag">Dermatology thread · the ambiguous mole</div>
+    <p style="margin:6px 0 0">Benign nevi usually have few or no copy number changes; Spitz nevi with HRAS variants often show an isolated gain of 11p. Melanomas usually carry several. That difference is the basis of melanoma FISH. A common panel targets <b>RREB1 (6p25), MYB (6q23), CCND1 (11q13)</b>, with <b>CDKN2A (9p21)</b> and <b>MYC (8q24)</b> added to catch more spitzoid and nevoid melanomas. A result is "positive" when any probe crosses its cutoff.</p></div>
+
+  <div class="pit"><b>Pitfall.</b> FISH is an adjunct, never the diagnosis. Polyploid nevi can produce extra signals and a false positive, and a probe set only sees the loci it targets. Always read it with the histology.</div>
+
+  <h3>Fusions in soft tissue of the skin</h3>
+  <p>DFSP is a slow, locally infiltrative spindle cell tumor of the dermis, CD34 positive. More than 90% carry COL1A1::PDGFB, usually from t(17;22), often on a supernumerary ring chromosome. FISH or RT-PCR confirms it. The fusion puts PDGFB under the control of the busy collagen promoter, and PDGFB keeps stimulating its own receptor; imatinib blocks that receptor.</p>
+
+  <details class="deeper"><summary>Go deeper: gene expression profiling for melanoma</summary>
+    <p>Several commercial tests measure RNA from dozens of genes. Some aim to separate nevus from melanoma; others estimate the risk of recurrence or sentinel node positivity in a diagnosed melanoma. The evidence is still debated and guidelines have moved cautiously. If you see one on a report, treat it as an addition to staging and histology, not a replacement, and check the current NCCN (National Comprehensive Cancer Network) guideline before relying on it.</p>
+  </details>
+
+  <div class="check" data-cp="5" data-answer="b">
+    <div class="lbl">Checkpoint 5</div>
+    <div class="q">A dermatopathologist cannot decide between an atypical Spitz tumor and a spitzoid melanoma. Which test helps most alongside the histology?</div>
+    <div class="opts">
+      <button data-opt="a">A karyotype on the FFPE block</button>
+      <button data-opt="b">Melanoma FISH or a copy number array, with fusion testing</button>
+      <button data-opt="c">TCR gene rearrangement PCR</button>
+      <button data-opt="d">HSV PCR</button>
+    </div>
+    <div class="why" hidden>Copy number studies look for the multiple chromosomal changes typical of melanoma. A karyotype needs living cells. Fusion testing (or ALK, ROS1, pan-TRK immunohistochemistry as screens) classifies the Spitz lesion.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="05">Mark Stop 05 done</button></div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="stop" id="s06" data-stop="06">
+  <div class="kicker">06 · Interpret</div>
+  <h2>What the report actually means</h2>
+  <p>Two classification systems run side by side, and mixing them up is a classic error.</p>
+  <div class="grid2">
+    <div class="card"><h4>Germline: five tiers</h4>ACMG/AMP (American College of Medical Genetics and Genomics, Association for Molecular Pathology): <b>pathogenic, likely pathogenic, uncertain significance, likely benign, benign</b>. Question asked: does this variant cause disease in a person born with it?</div>
+    <div class="card"><h4>Somatic: four tiers</h4>AMP/ASCO/CAP (adding the American Society of Clinical Oncology and the College of American Pathologists): <b>Tier I</b> strong clinical significance, <b>Tier II</b> potential significance, <b>Tier III</b> unknown, <b>Tier IV</b> benign. Question asked: does this change treatment or prognosis for this tumor?</div>
+  </div>
+
+  <div class="pit"><b>Pitfall.</b> A VUS (variant of uncertain significance) is not a positive result. Do not change management or test relatives based on a VUS. Many are reclassified as benign as data accumulate.</div>
+
+  <h3>Reading VAF like a pathologist</h3>
+  <p>Start from the tumor percentage the pathologist wrote down. In a diploid region with no copy changes:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Where the variant is</th><th>Expected VAF</th><th>With 40% tumor</th></tr>
+    <tr><td>Heterozygous, tumor cells only</td><td>About half the tumor fraction</td><td>About 20%</td></tr>
+    <tr><td>Tumor cells only, after the other allele was lost (loss of heterozygosity, LOH)</td><td>Up to about the tumor fraction</td><td>Up to about 40%</td></tr>
+    <tr><td>Heterozygous in every cell (germline)</td><td>About 50%, whatever the tumor fraction</td><td>About 50%</td></tr>
+    <tr><td>Homozygous germline</td><td>About 100%</td><td>About 100%</td></tr>
+    <tr><td>Subclone, or a contaminant</td><td>Well below half the tumor fraction</td><td>A few percent</td></tr>
+  </table></div>
+  <p>Copy number changes, tumor heterogeneity and imprecise tumor estimates all blur these numbers, so this is reasoning, not proof. But a variant whose VAF is higher than the tumor could possibly produce deserves a second look.</p>
+
+  <h3>What a negative result does and does not mean</h3>
+  <p>"No variant detected" means none was found in the genes, regions and variant types the test covers, at its detection limit, in the sample it was given. It does not mean the tumor has no driver, and a negative tumor test says nothing about germline risk in genes it did not report.</p>
+
+  <div class="check" data-cp="6" data-answer="c">
+    <div class="lbl">Checkpoint 6</div>
+    <div class="q">In a sample that is 40% tumor, a heterozygous variant confined to tumor cells, with no copy number change, should have a VAF of about:</div>
+    <div class="opts">
+      <button data-opt="a">5%</button>
+      <button data-opt="b">40%</button>
+      <button data-opt="c">20%</button>
+      <button data-opt="d">50%</button>
+    </div>
+    <div class="why" hidden>40% of cells × one of two alleles = about 20%. Even with loss of the other allele, a tumor-only variant tops out near 40% here. Anything near 50% should make you think "germline."</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="06">Mark Stop 06 done</button></div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section class="stop" id="s07" data-stop="07">
+  <div class="kicker">07 · In cancer of the skin</div>
+  <h2>Results that change what happens next</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Tumor</th><th>Result</th><th>What it changes</th></tr>
+    <tr><td>Melanoma, stage III or IV</td><td>BRAF V600E or V600K</td><td>BRAF plus MEK inhibitor combinations (dabrafenib + trametinib, encorafenib + binimetinib, vemurafenib + cobimetinib); adjuvant dabrafenib + trametinib after resection of stage III</td></tr>
+    <tr><td>Acral or mucosal melanoma</td><td>KIT activating variant (especially exon 11 or 13)</td><td>Imatinib can work (Carvajal et al., JAMA 2011); amplification alone responds less</td></tr>
+    <tr><td>Melanoma</td><td>NRAS</td><td>No approved targeted drug; points to immunotherapy and clinical trials</td></tr>
+    <tr><td>Melanoma, any driver</td><td>High TMB, UV signature</td><td>Immune checkpoint inhibitors: anti-PD-1 (programmed cell death protein 1), anti-CTLA-4, and nivolumab with the anti-LAG-3 antibody relatlimab</td></tr>
+    <tr><td>Uveal melanoma, metastatic</td><td>HLA-A*02:01 (a germline HLA type, not a tumor variant)</td><td>Tebentafusp, a T-cell engager, is approved only for HLA-A*02:01-positive patients (FDA, January 2022)</td></tr>
+    <tr><td>Spitz tumor or spitzoid melanoma</td><td>NTRK, ALK, ROS1 fusion</td><td>Classifies the lesion; in advanced disease NTRK fusions are targets for larotrectinib or entrectinib</td></tr>
+    <tr><td>Basal cell carcinoma, advanced</td><td>Hedgehog pathway (PTCH1 loss, less often SMO activation)</td><td>Smoothened inhibitors vismodegib or sonidegib</td></tr>
+    <tr><td>Merkel cell carcinoma</td><td>MCPyV positive or UV-driven</td><td>Both respond to anti-PD-1 or anti-PD-L1 (avelumab, pembrolizumab, retifanlimab)</td></tr>
+    <tr><td>Cutaneous squamous cell carcinoma, advanced</td><td>High TMB, UV signature</td><td>Cemiplimab and other anti-PD-1 therapy</td></tr>
+    <tr><td>DFSP, unresectable or metastatic</td><td>COL1A1::PDGFB</td><td>Imatinib</td></tr>
+    <tr><td>Mycosis fungoides</td><td>Clonal TCR rearrangement</td><td>Supports the diagnosis; does not choose therapy</td></tr>
+  </table></div>
+
+  <div class="pearl"><b>Pearl.</b> BRAF testing is not ordered on every melanoma. Guidelines focus it on stage III and IV disease, where the result can change therapy, and on cases where it would open a clinical trial. In the United States, NCCN does not recommend it for resected stage I or II disease outside that setting. A positive sentinel lymph node moves a patient to stage III, and that is often when the test is ordered.</div>
+
+  <div class="pit"><b>Pitfall.</b> BRAF inhibitors given alone can paradoxically switch on the MAPK (mitogen-activated protein kinase) pathway in cells with wild-type BRAF, which is why patients developed new keratoacanthomas and squamous cell carcinomas on single-agent therapy. Adding a MEK inhibitor blunts this. Dermatology often sees these patients first.</div>
+
+  <details class="deeper"><summary>Go deeper: the nine results from the original primer</summary>
+    <p>Outside the skin you will still meet HER2 (breast, gastric), EGFR (lung), KRAS (colon, lung, pancreas), BRAF V600E (melanoma, thyroid, colon), MSI-high or mismatch repair deficiency (any solid tumor; immunotherapy), high-risk HPV (cervix, oropharynx), BCR::ABL1 (chronic myeloid leukemia), PML::RARA (acute promyelocytic leukemia) and JAK2 V617F (myeloproliferative neoplasms). Same logic: a result earns its place when it changes what happens next.</p>
+  </details>
+
+  <div class="check" data-cp="7" data-answer="d">
+    <div class="lbl">Checkpoint 7</div>
+    <div class="q">A metastatic acral melanoma carries a KIT exon 11 variant and no BRAF variant. Which targeted drug has evidence here?</div>
+    <div class="opts">
+      <button data-opt="a">Dabrafenib</button>
+      <button data-opt="b">Vismodegib</button>
+      <button data-opt="c">Larotrectinib</button>
+      <button data-opt="d">Imatinib</button>
+    </div>
+    <div class="why" hidden>Imatinib inhibits KIT, and responses cluster in exon 11 and 13 variants. Dabrafenib needs BRAF V600; vismodegib targets Hedgehog; larotrectinib targets NTRK fusions.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="07">Mark Stop 07 done</button></div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section class="stop" id="s08" data-stop="08">
+  <div class="kicker">08 · Beyond cancer</div>
+  <h2>Diagnosis, drugs, bugs and privacy</h2>
+
+  <h3>Four reasons to test germline DNA</h3>
+  <div class="grid2">
+    <div class="card"><h4>Diagnostic</h4>A child with blisters from birth: KRT5 or KRT14 (epidermolysis bullosa simplex), COL7A1 (dystrophic), laminin 332 or COL17A1 (junctional).</div>
+    <div class="card"><h4>Predictive</h4>An unaffected relative of a known carrier, tested for the family variant before any lesion appears.</div>
+    <div class="card"><h4>Carrier</h4>Parents of a child with a recessive condition such as xeroderma pigmentosum, planning another pregnancy.</div>
+    <div class="card"><h4>Prenatal</h4>Chorionic villus sampling or amniocentesis when the family variant is known, as in severe epidermolysis bullosa.</div>
+  </div>
+
+  <h3>Pharmacogenomics in dermatology</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Test</th><th>Drug</th><th>Why it matters</th></tr>
+    <tr><td>TPMT and NUDT15 activity or genotype</td><td>Azathioprine (pemphigoid, eczema, vasculitis)</td><td>Poor metabolizers build toxic thiopurine levels and severe marrow suppression; dose down or avoid</td></tr>
+    <tr><td>HLA-B*15:02</td><td>Carbamazepine</td><td>Strong risk of Stevens-Johnson syndrome and toxic epidermal necrolysis (SJS/TEN) in carriers; most common in people of Southeast Asian ancestry</td></tr>
+    <tr><td>HLA-B*58:01</td><td>Allopurinol</td><td>Risk of SJS/TEN and drug reaction with eosinophilia and systemic symptoms</td></tr>
+    <tr><td>HLA-B*13:01</td><td>Dapsone</td><td>Dapsone hypersensitivity syndrome; odds ratio about 20 in the original study (Zhang et al., NEJM 2013); allele common in parts of Asia, largely absent in European and African populations</td></tr>
+    <tr><td>G6PD (glucose-6-phosphate dehydrogenase) activity</td><td>Dapsone</td><td>Deficiency causes hemolysis</td></tr>
+    <tr><td>HLA-B*57:01</td><td>Abacavir</td><td>Hypersensitivity reaction, often with rash</td></tr>
+  </table></div>
+
+  <h3>Infection</h3>
+  <p>Molecular tests detect, identify and quantify. In skin: HSV and VZV PCR from vesicles; MCPyV DNA or large T antigen staining in Merkel cell carcinoma; HHV-8 (human herpesvirus 8) in Kaposi sarcoma; HPV types in warts and some squamous cell carcinomas; PCR for mycobacteria and fungi in granulomatous dermatitis when cultures are slow or the tissue is already in formalin.</p>
+
+  <div class="derm"><div class="tag">Dermatology thread · a virus or the sun</div>
+    <p style="margin:6px 0 0">Merkel cell carcinoma takes two roads. In the Northern Hemisphere, most cases carry integrated MCPyV DNA and very few mutations. The virus-negative cases, more common in places with intense sun, carry a heavy UV signature with TP53 and RB1 variants. Both roads end in a tumor that answers to immunotherapy: one through viral antigens, the other through mutation-derived antigens.</p></div>
+
+  <h3>Privacy</h3>
+  <p>HIPAA (Health Insurance Portability and Accountability Act) protects health information generally. GINA (Genetic Information Nondiscrimination Act, 2008) bars health insurers and most employers from using genetic information against people. GINA does <b>not</b> cover life, disability or long-term care insurance. Patients deserve to hear that before germline testing.</p>
+
+  <div class="check" data-cp="8" data-answer="b">
+    <div class="lbl">Checkpoint 8</div>
+    <div class="q">Before starting dapsone in a patient of Han Chinese ancestry, which genetic test has the strongest evidence for avoiding dapsone hypersensitivity syndrome?</div>
+    <div class="opts">
+      <button data-opt="a">HLA-B*15:02</button>
+      <button data-opt="b">HLA-B*13:01</button>
+      <button data-opt="c">TPMT</button>
+      <button data-opt="d">HLA-B*57:01</button>
+    </div>
+    <div class="why" hidden>HLA-B*13:01 predicts dapsone hypersensitivity syndrome. Check G6PD too, but that is for hemolysis, a different problem. HLA-B*15:02 is carbamazepine; HLA-B*57:01 is abacavir.</div>
+  </div>
+  <div class="done-row"><button class="btn" data-done="08">Mark Stop 08 done</button></div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section class="stop" id="s09" data-stop="09">
+  <div class="kicker">09 · Wrap-up and the reveal</div>
+  <h2>Make the call on Ms. R.</h2>
+  <p>Open the case file and reread your eight clues. Then answer the last question. If you have skipped checkpoints, the clues you missed are still locked; go back, or make the call anyway.</p>
+
+  <div class="check" data-cp="9" data-answer="c" data-final="1">
+    <div class="lbl">Final call</div>
+    <div class="q">Looking at the whole file, what is the most important finding for Ms. R. and her family?</div>
+    <div class="opts">
+      <button data-opt="a">BRAF V600E, because she inherited it and her sister should be tested for it</button>
+      <button data-opt="b">The TERT promoter variant, because it means a family cancer syndrome</button>
+      <button data-opt="c">The CDKN2A variant: its VAF is too high to be tumor-only, so it is probably germline. Confirm on blood or saliva, refer to genetics, and plan family testing</button>
+      <button data-opt="d">Nothing for the family; a tumor panel only finds somatic variants</button>
+    </div>
+    <div class="why" hidden>See the reveal below.</div>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <div class="kicker" style="color:var(--warn)">The reveal</div>
+    <h2 style="margin-top:4px">The test was ordered to choose a drug. It found a family.</h2>
+    <p>Ms. R.'s tumor sample was 40% tumor. BRAF V600E at 21% fits a heterozygous variant in tumor cells only. TERT promoter at 19% fits the same. But the CDKN2A frameshift sat at <b>52%</b>. A variant confined to the tumor could not get above roughly 40% in this sample, even after losing the other allele. The only easy way to reach 50% is to be in <b>every</b> cell: the lymphocytes, the fibroblasts, the normal skin in the margin. The variant was not something her melanoma acquired. She was born with it.</p>
+    <p>Germline testing on blood confirmed a pathogenic CDKN2A variant. Read the clues again and they line up: a young patient, several atypical nevi, a mother with melanoma in her 40s, an uncle with pancreatic cancer at 52. Germline CDKN2A variants are the best known cause of familial melanoma, and they also raise the risk of pancreatic cancer.</p>
+    <h3>What changes</h3>
+    <div class="grid2">
+      <div class="card"><h4>For Ms. R.</h4>Lifelong full skin examinations with dermatology, sun protection, and teaching her to watch her own skin. Pancreatic cancer surveillance with a high-risk program; the CAPS (International Cancer of the Pancreas Screening) Consortium recommends starting at age 40 for CDKN2A carriers.</div>
+      <div class="card"><h4>For her sister and relatives</h4>Cascade testing for the one known family variant: a simple, targeted test. A positive relative starts surveillance before any lesion appears. A negative relative returns to population-level risk for this cause.</div>
+      <div class="card"><h4>For her treatment</h4>Nothing about the germline finding changes her stage III therapy. BRAF V600E still makes her eligible for BRAF plus MEK inhibitors, and immunotherapy remains an option.</div>
+      <div class="card"><h4>For you</h4>Tumor-only sequencing can uncover germline variants. Many labs flag variants in cancer predisposition genes whose VAF sits near 50% or 100%. Someone has to notice, and patients should know before testing that this can happen.</div>
+    </div>
+    <p class="counter">Ms. R. is invented for teaching, and her numbers are chosen to make the reasoning clean. Real VAFs are messier; confirmation on a germline sample is always required.</p>
+  </div>
+
+  <h3>Ten things to keep</h3>
+  <ol>
+    <li>Most molecular failures start with the specimen. Skin biopsies are small; protect them.</li>
+    <li>Direct immunofluorescence never goes in formalin.</li>
+    <li>Melanin inhibits PCR; pigmented melanomas need cleanup.</li>
+    <li>C&gt;T at dipyrimidines is the UV fingerprint, and it predicts immunotherapy response.</li>
+    <li>Melanoma drivers depend on where it arises: BRAF on the trunk, NF1 and NRAS in chronic sun damage, KIT and copy changes in acral and mucosal, GNAQ or GNA11 in the eye.</li>
+    <li>Spitz tumors are defined by kinase fusions or HRAS; ambiguous melanocytic lesions get copy number studies read with histology.</li>
+    <li>A clonal TCR peak supports mycosis fungoides; the same clone in two sites supports it more.</li>
+    <li>Know the tumor percentage. VAF near half the tumor fraction is somatic; VAF near 50% is germline until proven otherwise.</li>
+    <li>HLA typing prevents some of the worst drug reactions in dermatology: carbamazepine, allopurinol, dapsone.</li>
+    <li>A VUS is not a positive. Do not act on it, and do not test relatives for it.</li>
+  </ol>
+
+  <h3>Questions to ask on service</h3>
+  <ul>
+    <li>How does the lab estimate tumor percentage on a small skin biopsy, and who checks it?</li>
+    <li>Which BRAF variants does our assay detect, and what is its detection limit?</li>
+    <li>Does our NGS panel include RNA for fusions?</li>
+    <li>When a tumor-only panel finds a possible germline variant, who tells the patient, and how?</li>
+    <li>When do our dermatopathologists send a melanocytic lesion for FISH?</li>
+  </ul>
+
+  <div class="card" style="margin-top:18px">
+    <h4>Well done, Kevin.</h4>
+    You now know how to pick the test, keep the specimen alive, and read past the headline result. Skin is the one organ where patients can see their own disease. Bring that habit of looking closely to the molecular report too. Good luck on the rotation.
+    <p style="margin:8px 0 0"><b>OZB</b> · Omar Z. Baba, MD</p>
+  </div>
+  <div class="done-row"><button class="btn" data-done="09">Mark Stop 09 done</button></div>
+</section>
+
+<!-- ============ A ============ -->
+<section class="stop" id="sA" data-stop="A">
+  <div class="kicker">A · Case lab</div>
+  <h2>Six skin cases, one decision at a time</h2>
+  <p>Think about each step before you reveal the next.</p>
+  <div class="caselab" id="caselab"></div>
+  <div class="done-row"><button class="btn" data-done="A">Mark Case lab done</button></div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="stop qb" id="sB" data-stop="B">
+  <div class="kicker">B · Question bank</div>
+  <h2>Test yourself</h2>
+  <p class="counter"><span id="qbCount">0 of 0</span> answered · progress is saved on this device · <a href="#" id="qbReset">reset</a></p>
+  <div id="qb"></div>
+  <div class="done-row"><button class="btn" data-done="B">Mark Question bank done</button></div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="stop" id="sC" data-stop="C">
+  <div class="kicker">C · Biomarker atlas</div>
+  <h2>Skin biomarkers at a glance</h2>
+  <div class="toolbar"><input id="atlasQ" placeholder="Filter by gene, tumor or drug"></div>
+  <div class="toolbar" id="atlasChips"></div>
+  <div class="atlas" id="atlas"></div>
+  <div class="done-row"><button class="btn" data-done="C">Mark Atlas done</button></div>
+</section>
+
+<!-- ============ D ============ -->
+<section class="stop" id="sD" data-stop="D">
+  <div class="kicker">D · Reference tables</div>
+  <h2>Lookup lists behind Stops 07 and 08</h2>
+  <h3>Hereditary skin cancer and tumor syndromes</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Syndrome</th><th>Gene</th><th>Inheritance</th><th>Skin clue</th><th>Other risks</th></tr>
+    <tr><td>Familial melanoma</td><td>CDKN2A (also CDK4)</td><td>Autosomal dominant</td><td>Multiple melanomas, many atypical nevi, young onset</td><td>Pancreatic cancer (CDKN2A)</td></tr>
+    <tr><td>BAP1 tumor predisposition syndrome</td><td>BAP1</td><td>Autosomal dominant</td><td>Skin-colored dome-shaped papules: BAP1-inactivated melanocytic tumors</td><td>Uveal melanoma, mesothelioma, renal cell carcinoma, cutaneous melanoma</td></tr>
+    <tr><td>Gorlin (nevoid basal cell carcinoma) syndrome</td><td>PTCH1 (also SUFU)</td><td>Autosomal dominant</td><td>Many basal cell carcinomas from youth, palmar and plantar pits</td><td>Jaw keratocysts, medulloblastoma; avoid radiation therapy, which induces new basal cell carcinomas</td></tr>
+    <tr><td>Xeroderma pigmentosum</td><td>XPA to XPG, POLH</td><td>Autosomal recessive</td><td>Extreme sun sensitivity, freckling and skin cancers in childhood</td><td>Eye and neurologic disease in some groups</td></tr>
+    <tr><td>Neurofibromatosis type 1</td><td>NF1</td><td>Autosomal dominant</td><td>Café-au-lait macules, axillary freckling, neurofibromas</td><td>Malignant peripheral nerve sheath tumor, optic glioma</td></tr>
+    <tr><td>Tuberous sclerosis complex</td><td>TSC1, TSC2</td><td>Autosomal dominant</td><td>Hypomelanotic macules, facial angiofibromas, shagreen patch</td><td>Cortical tubers, renal angiomyolipoma</td></tr>
+    <tr><td>Muir-Torre syndrome (Lynch variant)</td><td>MSH2, MLH1 and other mismatch repair genes</td><td>Autosomal dominant</td><td>Sebaceous neoplasms, keratoacanthomas</td><td>Colorectal and endometrial cancer</td></tr>
+    <tr><td>Birt-Hogg-Dubé syndrome</td><td>FLCN</td><td>Autosomal dominant</td><td>Fibrofolliculomas on face and neck</td><td>Renal tumors, lung cysts, pneumothorax</td></tr>
+    <tr><td>Cowden syndrome</td><td>PTEN</td><td>Autosomal dominant</td><td>Trichilemmomas, oral papillomas, acral keratoses</td><td>Breast, thyroid, endometrial cancer</td></tr>
+  </table></div>
+
+  <h3>Infection by molecular test</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Organism</th><th>Skin presentation</th><th>Test</th></tr>
+    <tr><td>HSV-1, HSV-2, VZV</td><td>Vesicles, erosions, zoster</td><td>Real-time PCR from the lesion base</td></tr>
+    <tr><td>MCPyV</td><td>Merkel cell carcinoma</td><td>Large T antigen immunohistochemistry, PCR, serology for monitoring</td></tr>
+    <tr><td>HHV-8</td><td>Kaposi sarcoma</td><td>LANA (latency-associated nuclear antigen) immunohistochemistry, PCR</td></tr>
+    <tr><td>HPV</td><td>Warts, some squamous cell carcinomas</td><td>In situ hybridization, PCR typing</td></tr>
+    <tr><td>Mycobacteria, fungi</td><td>Granulomatous dermatitis</td><td>PCR on fresh or FFPE tissue when culture is slow or unavailable</td></tr>
+  </table></div>
+  <div class="done-row"><button class="btn" data-done="D">Mark Reference tables done</button></div>
+</section>
+
+<!-- ============ E ============ -->
+<section class="stop" id="sE" data-stop="E">
+  <div class="kicker">E · Glossary</div>
+  <h2>Plain-language definitions</h2>
+  <div class="toolbar"><input id="glQ" placeholder="Filter the glossary"></div>
+  <dl class="gl" id="gl"></dl>
+  <div class="done-row"><button class="btn" data-done="E">Mark Glossary done</button></div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  Built for Kevin. Educational content, not a clinical protocol; drug names are examples, and approvals and guidelines change, so check current labels and guidelines before applying anything here to a patient. Ms. R. is a fictional teaching case. Key sources: TCGA Network, Genomic Classification of Cutaneous Melanoma (Cell, 2015); Wiesner et al., kinase fusions in Spitz tumors (Nature Communications, 2014); Zhang et al., HLA-B*13:01 and dapsone hypersensitivity (NEJM, 2013); FDA approval notices for tebentafusp (2022) and retifanlimab (2023); CAPS Consortium surveillance recommendations (Gut, 2020); melanoma multiprobe FISH literature; Frouin et al. (PLoS ONE, 2016) and Vicente et al. (2019) on melanin and PCR.<br>
+  © 2026 Omar Z. Baba, MD. All rights reserved.
+</footer>
+
+<!-- Case file drawer -->
+<aside id="drawer" aria-label="Case file">
+  <div style="display:flex;align-items:center;gap:8px"><h3 style="flex:1">Case file: Ms. R.</h3><button class="btn ghost" id="closeDrawer">Close</button></div>
+  <p class="counter">One clue unlocks with each checkpoint. Answer the final call in Stop 09 to see the reveal.</p>
+  <div id="clues"></div>
+</aside>
+
+<!-- Search -->
+<div id="search" role="dialog" aria-label="Search">
+  <div class="box">
+    <input id="sq" placeholder="Search stops, the atlas and the glossary" autocomplete="off">
+    <div id="sres"></div>
+    <p class="counter" style="margin:8px 4px 0">Arrows to move · Enter to open · Esc to close</p>
+  </div>
+</div>
+
+<script>
+(function(){
+const LS = 'kevinDermPrimer_v1';
+let stored = {};
+try { stored = JSON.parse(window.localStorage.getItem(LS)||'{}'); } catch(e) {}
+const state = Object.assign({done:{}, cp:{}, qb:{}, dark:false}, stored);
+const save = () => { try { window.localStorage.setItem(LS, JSON.stringify(state)); } catch(e) {} };
+
+/* ---------- theme ---------- */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(){ document.body.classList.toggle('dark', !!state.dark); themeBtn.textContent = state.dark ? 'Light' : 'Dark'; }
+themeBtn.onclick = () => { state.dark = !state.dark; save(); applyTheme(); drawDNA(); };
+applyTheme();
+
+/* ---------- DNA melt demo ---------- */
+const svg = document.getElementById('dna'), temp = document.getElementById('temp');
+const seqTop = 'ATGCGTACGTTAGCCATG'.split('');
+const pair = {A:'T',T:'A',C:'G',G:'C'};
+function drawDNA(){
+  const t = +temp.value; document.getElementById('tval').textContent = t;
+  const sep = t < 60 ? 0 : Math.min(1, (t-60)/30);
+  document.getElementById('tnote').textContent = t < 60 ? 'Double stranded. Bases are paired.' : (t < 85 ? 'Melting. Hydrogen bonds are breaking; G-C pairs hold longer than A-T.' : 'Denatured. Single strands, ready for primers or probes to find their match as it cools.');
+  const dark = document.body.classList.contains('dark');
+  const c1 = dark ? '#8db4ea' : '#0b2545', c2 = dark ? '#c9d9f2' : '#1f4e8c', tx = dark ? '#0a1628' : '#fff';
+  let s = '';
+  const n = seqTop.length, w = 720/(n+1);
+  for(let i=0;i<n;i++){
+    const x = w*(i+1);
+    const b = seqTop[i], gc = (b==='G'||b==='C');
+    const local = Math.max(0, Math.min(1, sep*1.25 - (gc?0.25:0)));
+    const yTop = 50 - local*30, yBot = 120 + local*30;
+    if(local < .6) s += `<line x1="${x}" y1="${yTop+14}" x2="${x}" y2="${yBot-14}" stroke="${c2}" stroke-width="2" stroke-dasharray="${local>0?'3 4':'0'}" opacity="${1-local}"/>`;
+    s += `<circle cx="${x}" cy="${yTop}" r="14" fill="${c1}"/><text x="${x}" y="${yTop+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${tx}">${b}</text>`;
+    s += `<circle cx="${x}" cy="${yBot}" r="14" fill="${c2}"/><text x="${x}" y="${yBot+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${tx}">${pair[b]}</text>`;
+  }
+  svg.innerHTML = s;
+}
+temp.oninput = drawDNA; drawDNA();
+
+/* ---------- objectives rings ---------- */
+const objectives = [
+  ['Describe how variants break genes, including the UV signature','01'],
+  ['Protect skin specimens for molecular testing','02'],
+  ['Explain PCR, real-time PCR and T-cell clonality','03'],
+  ['Compare Sanger and NGS, and use VAF','04'],
+  ['Use FISH and copy number in ambiguous melanocytic lesions','05'],
+  ['Interpret germline and somatic results','06'],
+  ['Match skin tumors to markers and therapy','07'],
+  ['Apply pharmacogenomics and infection testing in dermatology','08']
+];
+function drawRings(){
+  const box = document.getElementById('rings');
+  box.innerHTML = objectives.map(([t,st]) => {
+    const on = !!state.done[st], r = 16, c = 2*Math.PI*r;
+    return `<div class="ring"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--good)" stroke-width="4" stroke-dasharray="${on?c:0} ${c}" transform="rotate(-90 20 20)"/></svg><span>${t}</span></div>`;
+  }).join('');
+}
+
+/* ---------- stop done marks ---------- */
+function refreshDone(){
+  document.querySelectorAll('nav.side a').forEach(a => {
+    const id = a.getAttribute('href').slice(2);
+    a.classList.toggle('done', !!state.done[id]);
+  });
+  document.querySelectorAll('[data-done]').forEach(b => {
+    const id = b.dataset.done; b.textContent = state.done[id] ? 'Done ✓ (click to undo)' : b.textContent.replace('Done ✓ (click to undo)','Mark done');
+    b.classList.toggle('ghost', !!state.done[id]);
+  });
+  drawRings();
+}
+document.querySelectorAll('[data-done]').forEach(b => {
+  b.dataset.label = b.textContent;
+  b.onclick = () => { const id=b.dataset.done; state.done[id] = !state.done[id]; save(); b.textContent = state.done[id] ? 'Done ✓ (click to undo)' : b.dataset.label; refreshDone(); };
+});
+
+/* ---------- the case file (the twist) ---------- */
+const clues = [
+  ['Presentation','Ms. R., 38, comes to dermatology with a new pigmented lesion on her upper back that her partner says has changed over the summer. Dermoscopy is atypical. She has several other atypical nevi. The lesion is excised with narrow margins.'],
+  ['Pathology, first look','The excision is an atypical melanocytic proliferation. The dermatopathologist is torn between a severely dysplastic nevus and an early invasive melanoma. Block A2 is heavily pigmented; the marked area is about 40% lesional cells.'],
+  ['The chart','The intake form says her mother "had a melanoma removed" in her mid-40s. Nobody has asked about the rest of the family yet.'],
+  ['FISH','Melanoma FISH on block A2 shows gains of RREB1 (6p25) and CCND1 (11q13), meeting criteria. With the histology, the sign-out is invasive melanoma, Breslow thickness 1.4 mm, no ulceration.'],
+  ['Staging','Wide excision and sentinel lymph node biopsy follow. One sentinel node contains metastatic melanoma. She is now stage III. Oncology orders BRAF testing and a 50-gene NGS panel on the primary tumor, block A2.'],
+  ['NGS report','Tumor content 40%. BRAF V600E, VAF 21%. TERT promoter c.-124C>T, VAF 19%. CDKN2A frameshift (predicted truncating), VAF 52%. No other reportable variants. The report says nothing about germline origin.'],
+  ['Treatment plan','Oncology discusses adjuvant options for resected stage III melanoma: anti-PD-1 immunotherapy, or dabrafenib plus trametinib because of BRAF V600E.'],
+  ['A phone call','At follow-up, the dermatology nurse takes a fuller family history. Ms. R.\'s maternal uncle died of pancreatic cancer at 52. Her younger sister is 35 and has "lots of moles." Nobody in the family has ever had genetic testing.'],
+  ['Epilogue','A blood sample sent for germline testing confirms the same CDKN2A frameshift: pathogenic, heterozygous. Genetic counseling is arranged for Ms. R. and her sister.']
+];
+function renderClues(){
+  const n = clues.filter((_,i)=>state.cp[i+1]).length;
+  document.getElementById('clueCount').textContent = n + '/9';
+  document.getElementById('clues').innerHTML = clues.map((c,i) => state.cp[i+1]
+    ? `<div class="clueitem"><div class="h">Clue ${i+1} · ${c[0]}</div>${c[1]}</div>`
+    : `<div class="clueitem locked"><div class="h">Clue ${i+1} · locked</div>Answer Checkpoint ${i+1}${i===8?' (the final call)':''} to unlock.</div>`).join('');
+}
+const drawer = document.getElementById('drawer');
+document.getElementById('caseBtn').onclick = () => drawer.classList.toggle('open');
+document.getElementById('closeDrawer').onclick = () => drawer.classList.remove('open');
+
+/* ---------- checkpoints ---------- */
+document.querySelectorAll('.check').forEach(ch => {
+  const id = +ch.dataset.cp, ans = ch.dataset.answer;
+  const box = document.createElement('div'); box.className='cluebox'; box.hidden = true; ch.appendChild(box);
+  function show(pick){
+    ch.querySelectorAll('.opts button').forEach(b => { b.classList.remove('right','wrong'); if(b.dataset.opt===ans) b.classList.add('right'); else if(b.dataset.opt===pick) b.classList.add('wrong'); });
+    ch.querySelector('.why').hidden = false;
+    const c = clues[id-1];
+    box.innerHTML = `<div class="t">Clue ${id} unlocked · ${c[0]}</div>${c[1]}`; box.hidden = false;
+    if(ch.dataset.final){ document.getElementById('reveal').classList.add('show'); }
+  }
+  ch.querySelectorAll('.opts button').forEach(b => b.onclick = () => { state.cp[id] = b.dataset.opt; save(); show(b.dataset.opt); renderClues(); });
+  if(state.cp[id]) show(state.cp[id]);
+});
+renderClues();
+
+/* ---------- case lab ---------- */
+const cases = [
+  {t:'A 9-year-old with a pink, dome-shaped papule on the cheek', steps:[
+    'Histology shows large spindle and epithelioid melanocytes in a plexiform pattern. It looks like a Spitz lesion, but some features are atypical. What next?',
+    'ALK immunohistochemistry is strongly positive, a common screen for an ALK fusion. RNA-based NGS confirms a TPM3::ALK fusion.',
+    'FISH shows no melanoma-associated copy number changes, and TERT promoter is wild-type. Classified as an ALK-fusion Spitz tumor with low-risk features.',
+    'Teaching point: the fusion classifies the lesion; copy number and TERT status help sort benign from malignant. Complete excision and follow-up, no systemic therapy.']},
+  {t:'A 58-year-old with scaly patches on the buttocks for six years', steps:[
+    'Biopsy shows a sparse lymphocytic infiltrate with some epidermotropism. Histology alone is not decisive. What test helps?',
+    'TCR gamma PCR shows a clonal peak. A second biopsy from the flank shows the same-size peak.',
+    'Same clone at two sites, with a compatible clinical history and histology: early-stage mycosis fungoides.',
+    'Teaching point: clonality supports the diagnosis; it does not make it alone. Skin-directed therapy is first line for early disease.']},
+  {t:'A 42-year-old with a slow-growing indurated plaque on the trunk', steps:[
+    'A punch biopsy shows a storiform spindle cell tumor infiltrating fat in a honeycomb pattern, CD34 positive. Differential includes dermatofibroma.',
+    'FISH shows a COL1A1::PDGFB rearrangement.',
+    'Diagnosis: dermatofibrosarcoma protuberans. Treatment is complete surgical excision, often Mohs surgery.',
+    'Teaching point: if the tumor is ever unresectable or metastatic, the fusion predicts response to imatinib.']},
+  {t:'A 79-year-old with a rapidly growing red nodule on the cheek', steps:[
+    'Histology shows sheets of small blue cells with fine chromatin. CK20 (cytokeratin 20) shows dot-like perinuclear staining; TTF-1 (thyroid transcription factor 1) is negative.',
+    'Merkel cell carcinoma. MCPyV large T antigen staining is negative.',
+    'Sequencing shows many UV-signature variants including TP53 and RB1: the virus-negative, UV-driven road.',
+    'Teaching point: both virus-positive and virus-negative Merkel cell carcinoma respond to PD-1 pathway blockade. Virus-positive patients can be monitored with MCPyV antibody levels.']},
+  {t:'A 16-year-old with three basal cell carcinomas and pits on the palms', steps:[
+    'Basal cell carcinoma in a teenager is unusual. What would you ask about?',
+    'She had a jaw cyst removed at 12 (an odontogenic keratocyst). Her father has had "many skin cancers."',
+    'Germline testing finds a pathogenic PTCH1 variant: Gorlin syndrome.',
+    'Teaching point: avoid radiation therapy when possible, because it induces new basal cell carcinomas in Gorlin syndrome. Test at-risk relatives for the family variant.']},
+  {t:'A 70-year-old with bullous pemphigoid needing a steroid-sparing drug', steps:[
+    'The team considers azathioprine. Which test should come first?',
+    'TPMT and NUDT15 testing shows she is a TPMT poor metabolizer.',
+    'Standard dosing would risk life-threatening marrow suppression. The team chooses a different steroid-sparing agent.',
+    'Teaching point: pharmacogenomic testing before azathioprine is one of the most practical molecular tests a dermatologist orders.']}
+];
+document.getElementById('caselab').innerHTML = cases.map((c,i)=>`<div class="card" style="margin:12px 0" data-case="${i}"><h4>Case ${i+1}: ${c.t}</h4>${c.steps.map((s,j)=>`<div class="step${j===0?' show':''}">${s}</div>`).join('')}<div class="done-row"><button class="btn ghost" data-next="${i}">Reveal next step</button></div></div>`).join('');
+document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => {
+  const card = b.closest('.card'); const hidden = card.querySelector('.step:not(.show)');
+  if(hidden) hidden.classList.add('show');
+  if(!card.querySelector('.step:not(.show)')) { b.textContent = 'Case complete'; b.disabled = true; }
+});
+
+/* ---------- question bank ---------- */
+const qb = [
+  {q:'Which BRAF variant is most common in cutaneous melanoma?', o:['V600K','V600E','G469A','K601E'], a:1, r:'V600E is the most frequent; V600K is next and is enriched in older patients with chronic sun damage.', w:'Non-V600 variants such as G469A and K601E exist but are uncommon and do not respond in the same way to BRAF inhibitors.', p:'Ask whether your lab\'s assay detects V600K, not just V600E.'},
+  {q:'Which gene is most characteristic of uveal melanoma?', o:['BRAF','KIT','GNAQ or GNA11','NF1'], a:2, r:'Most uveal melanomas carry GNAQ or GNA11 variants, unlike cutaneous melanoma.', w:'BRAF is the cutaneous driver; KIT belongs to acral and mucosal; NF1 to chronically sun-damaged and desmoplastic melanoma.', p:'BAP1 loss and monosomy 3 mark a high risk of metastasis in uveal melanoma.'},
+  {q:'A biopsy for suspected pemphigus vulgaris needs direct immunofluorescence. Which container?', o:['Formalin','Michel\'s transport medium','EDTA tube','Viral transport medium'], a:1, r:'Michel\'s medium preserves immunoreactants for immunofluorescence.', w:'Formalin destroys the antigens; EDTA tubes are for blood; viral media are for PCR swabs.', p:'Two biopsies are usually taken: one in formalin for histology, one in Michel\'s for immunofluorescence.'},
+  {q:'Dermatofibrosarcoma protuberans is defined by which fusion?', o:['EWSR1::FLI1','COL1A1::PDGFB','SS18::SSX','ETV6::NTRK3'], a:1, r:'More than 90% of DFSP carry COL1A1::PDGFB.', w:'EWSR1::FLI1 is Ewing sarcoma, SS18::SSX synovial sarcoma, ETV6::NTRK3 infantile fibrosarcoma and secretory carcinoma.', p:'The fusion predicts response to imatinib when surgery is not possible.'},
+  {q:'Which HLA allele should be tested before carbamazepine in a patient of Southeast Asian ancestry?', o:['HLA-B*58:01','HLA-B*57:01','HLA-B*15:02','HLA-A*02:01'], a:2, r:'HLA-B*15:02 strongly predicts carbamazepine SJS/TEN.', w:'B*58:01 is allopurinol; B*57:01 is abacavir; A*02:01 is the tebentafusp eligibility type.', p:'These reactions appear in dermatology clinics first, so dermatologists often catch them.'},
+  {q:'Which cutaneous tumor most often shows kinase fusions such as ROS1, NTRK1 or ALK?', o:['Basal cell carcinoma','Spitz tumor','Merkel cell carcinoma','Seborrheic keratosis'], a:1, r:'Kinase fusions are a defining driver group in Spitz tumors.', w:'BCC is Hedgehog; Merkel is viral or UV; seborrheic keratoses carry FGFR3 and PIK3CA variants.', p:'ALK and pan-TRK immunohistochemistry are practical fusion screens.'},
+  {q:'A tumor sample is 30% tumor. A variant in a cancer predisposition gene has a VAF of 49%. The most likely explanation?', o:['A subclone','A heterozygous somatic variant','A germline heterozygous variant','Sequencing error'], a:2, r:'A tumor-only variant could reach at most about 30% here, even with loss of the other allele. 49% fits a variant present in every cell.', w:'A subclone would be well below 15%; a heterozygous somatic variant would be about 15%; a real 49% with good coverage is unlikely to be error.', p:'Confirm on a germline sample and involve genetic counseling.'},
+  {q:'What does a lower Ct value mean on real-time PCR?', o:['Less target','More target','A failed reaction','Contamination'], a:1, r:'The signal crosses threshold earlier when there is more starting template.', w:'Higher Ct means less target; failure means no amplification; contamination is judged by controls.', p:'Ct values compare between runs only on the same assay and platform.'},
+  {q:'Which statement about GINA is correct?', o:['It covers life insurance','It covers long-term care insurance','It protects against genetic discrimination by health insurers and most employers','It applies only to cancer genes'], a:2, r:'GINA covers health insurance and employment.', w:'Life, disability and long-term care insurance are not covered, and GINA is not limited to cancer.', p:'Mention this before germline testing.'},
+  {q:'Why did single-agent BRAF inhibitors cause new keratoacanthomas and squamous cell carcinomas?', o:['They are mutagenic','Paradoxical MAPK activation in BRAF wild-type cells','Immune suppression','Photosensitivity'], a:1, r:'In wild-type BRAF cells, especially with RAS activation, BRAF inhibitors can switch the MAPK pathway on.', w:'The drugs are not mutagens in this sense, and immune suppression or photosensitivity do not explain the pattern.', p:'MEK inhibitor combinations reduce these lesions.'},
+  {q:'Which test helps most to support a diagnosis of mycosis fungoides when histology is equivocal?', o:['TCR gene rearrangement PCR at two sites','HSV PCR','Karyotype','BRAF V600E testing'], a:0, r:'The same T-cell clone in two separate biopsies supports mycosis fungoides.', w:'The other tests answer other questions.', p:'Pseudoclonality occurs in sparse infiltrates, so read the result with the histology.'},
+  {q:'Merkel cell carcinomas without MCPyV usually show what?', o:['Very few mutations','A UV signature and high mutational burden','BRAF V600E','COL1A1::PDGFB'], a:1, r:'Virus-negative Merkel cell carcinoma is UV-driven, with TP53 and RB1 variants and many mutations.', w:'Very few mutations describes virus-positive tumors.', p:'Both groups respond to PD-1 pathway blockade.'},
+  {q:'Which syndrome links multiple basal cell carcinomas with jaw keratocysts?', o:['Cowden','Gorlin','Birt-Hogg-Dubé','Muir-Torre'], a:1, r:'Gorlin syndrome, from germline PTCH1 variants.', w:'Cowden is PTEN with trichilemmomas; Birt-Hogg-Dubé is FLCN with fibrofolliculomas; Muir-Torre is mismatch repair with sebaceous neoplasms.', p:'Avoid radiation therapy where possible in Gorlin syndrome.'},
+  {q:'Tebentafusp for metastatic uveal melanoma requires which result?', o:['GNAQ variant','BAP1 loss','HLA-A*02:01','BRAF V600E'], a:2, r:'The drug recognizes a gp100 peptide presented on HLA-A*02:01, so only HLA-A*02:01-positive patients qualify.', w:'GNAQ and BAP1 describe the tumor but do not determine eligibility; BRAF V600E is rare in uveal melanoma.', p:'Here the eligibility test is a germline HLA type, not a tumor variant.'},
+  {q:'In familial melanoma, which other cancer is most strongly linked to germline CDKN2A variants?', o:['Pancreatic cancer','Thyroid cancer','Ovarian cancer','Prostate cancer'], a:0, r:'CDKN2A carriers have a substantially increased pancreatic cancer risk.', w:'The other cancers are not the classic CDKN2A association.', p:'High-risk pancreatic surveillance programs typically begin around age 40 for CDKN2A carriers.'},
+  {q:'A VUS in CDKN2A is found in a patient with one melanoma. What should you do?', o:['Test all relatives for it','Treat as pathogenic','Manage by personal and family history; do not test relatives for the VUS','Repeat the test monthly'], a:2, r:'A VUS should not change management or drive cascade testing.', w:'Testing relatives for a VUS can falsely reassure or alarm them.', p:'Labs reclassify; ask how the patient will hear about an update.'}
+];
+function renderQB(){
+  const box = document.getElementById('qb');
+  box.innerHTML = qb.map((x,i)=>`<div class="card${state.qb[i]!==undefined?' shown':''}" data-q="${i}"><b>${i+1}. ${x.q}</b><div class="opts" style="margin-top:8px">${x.o.map((o,j)=>{let cls='';if(state.qb[i]!==undefined){if(j===x.a)cls='right';else if(j===state.qb[i])cls='wrong';}return `<button class="${cls}" data-j="${j}">${o}</button>`}).join('')}</div><div class="ans"><p><b>Answer:</b> ${x.o[x.a]}. ${x.r}</p><p><b>Why the others fail:</b> ${x.w}</p><p><b>Pearl:</b> ${x.p}</p></div></div>`).join('');
+  box.querySelectorAll('.card').forEach(c => c.querySelectorAll('button').forEach(b => b.onclick = () => { state.qb[+c.dataset.q] = +b.dataset.j; save(); renderQB(); }));
+  const n = Object.keys(state.qb).length, right = Object.entries(state.qb).filter(([i,j])=>qb[i].a===j).length;
+  document.getElementById('qbCount').textContent = `${n} of ${qb.length} answered · ${right} correct`;
+}
+document.getElementById('qbReset').onclick = e => { e.preventDefault(); state.qb = {}; save(); renderQB(); };
+renderQB();
+
+/* ---------- atlas ---------- */
+const atlas = [
+  ['BRAF V600E/K','Melanoma','Cutaneous melanoma, especially intermittently sun-exposed skin; about half of cases','BRAF plus MEK inhibitors in stage III and IV'],
+  ['NRAS Q61','Melanoma','Cutaneous melanoma, often chronically sun-damaged skin; also congenital nevi','No approved targeted drug; immunotherapy, trials'],
+  ['NF1 loss','Melanoma','Chronically sun-damaged and desmoplastic melanoma; very high mutational burden','Strong immunotherapy responses'],
+  ['KIT','Melanoma','Acral, mucosal, chronically sun-damaged melanoma','Imatinib for activating variants, especially exons 11 and 13'],
+  ['TERT promoter','Melanoma','Common noncoding variant in cutaneous melanoma; in spitzoid lesions, associated with aggressive behavior','Prognostic and diagnostic aid'],
+  ['CDKN2A (9p21)','Melanoma','Somatic loss in many melanomas; germline variants cause familial melanoma','Germline: skin and pancreatic surveillance, cascade testing'],
+  ['GNAQ / GNA11','Melanoma','Uveal melanoma, blue nevi; GNAQ also in port-wine stains (mosaic)','Diagnostic classification'],
+  ['BAP1','Melanoma','Uveal melanoma risk marker; BAP1-inactivated melanocytic tumors; germline tumor predisposition syndrome','Germline testing when multiple BAP1-inactivated tumors or family history'],
+  ['HLA-A*02:01','Melanoma','Germline HLA type','Eligibility for tebentafusp in metastatic uveal melanoma'],
+  ['Melanoma FISH panel','Melanoma','RREB1, MYB, CCND1, CDKN2A, MYC copy number','Adjunct for ambiguous melanocytic lesions'],
+  ['HRAS + 11p gain','Spitz','Spitz nevus, often desmoplastic','Classifies the lesion, usually benign'],
+  ['ALK, ROS1, NTRK, RET, MET fusions','Spitz','Spitz nevi, atypical Spitz tumors, spitzoid melanoma','Classification; NTRK fusions targetable in advanced disease'],
+  ['BRAF or MAP3K8 fusions','Spitz','Spitz tumors, including atypical ones','Classification'],
+  ['PTCH1','Keratinocyte','Sporadic basal cell carcinoma; germline in Gorlin syndrome','Vismodegib, sonidegib for advanced BCC'],
+  ['SMO','Keratinocyte','Some basal cell carcinomas, including resistance to Smoothened inhibitors','Resistance mechanism'],
+  ['TP53 and UV signature','Keratinocyte','Cutaneous squamous cell carcinoma, actinic keratosis','High TMB; cemiplimab and other anti-PD-1'],
+  ['FGFR3 / PIK3CA','Keratinocyte','Seborrheic keratosis','Benign; not tested clinically'],
+  ['TCR gene rearrangement','Lymphoma','Mycosis fungoides, Sézary syndrome, other cutaneous T-cell lymphomas','Supports diagnosis; same clone at two sites is strongest'],
+  ['IGH clonality','Lymphoma','Cutaneous B-cell lymphomas','Supports diagnosis'],
+  ['COL1A1::PDGFB','Soft tissue','Dermatofibrosarcoma protuberans, over 90%','Imatinib if unresectable or metastatic'],
+  ['MCPyV','Neuroendocrine','Merkel cell carcinoma, most cases in the Northern Hemisphere','Antibody levels for monitoring; immunotherapy for both subtypes'],
+  ['HHV-8 (LANA)','Infection','Kaposi sarcoma','Diagnostic'],
+  ['HSV-1, HSV-2, VZV PCR','Infection','Vesicles, erosions, zoster','Diagnosis within hours'],
+  ['COL7A1','Genodermatosis','Dystrophic epidermolysis bullosa','Diagnosis, prenatal testing; gene therapy exists for this form'],
+  ['KRT5 / KRT14','Genodermatosis','Epidermolysis bullosa simplex','Diagnosis'],
+  ['NF1 (germline)','Genodermatosis','Neurofibromatosis type 1','Diagnosis, surveillance'],
+  ['TSC1 / TSC2','Genodermatosis','Tuberous sclerosis complex','Diagnosis; topical mTOR inhibitors for angiofibromas'],
+  ['TPMT / NUDT15','Pharmacogenomic','Before azathioprine','Dose reduction or alternative'],
+  ['HLA-B*15:02','Pharmacogenomic','Before carbamazepine','Avoid in carriers'],
+  ['HLA-B*58:01','Pharmacogenomic','Before allopurinol','Avoid in carriers'],
+  ['HLA-B*13:01','Pharmacogenomic','Before dapsone','Avoid in carriers'],
+  ['G6PD','Pharmacogenomic','Before dapsone','Hemolysis risk']
+];
+const cats = ['All',...new Set(atlas.map(a=>a[1]))]; let cat='All';
+function renderAtlas(){
+  const q = document.getElementById('atlasQ').value.toLowerCase();
+  document.getElementById('atlasChips').innerHTML = cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+  document.querySelectorAll('#atlasChips .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderAtlas();});
+  document.getElementById('atlas').innerHTML = atlas.filter(a=>(cat==='All'||a[1]===cat)&&a.join(' ').toLowerCase().includes(q))
+    .map(a=>`<div class="card"><div class="g">${a[0]}</div><span class="pill">${a[1]}</span><p style="margin:6px 0 4px">${a[2]}</p><p style="margin:0;color:var(--muted)"><b>Use:</b> ${a[3]}</p></div>`).join('') || '<p>No match.</p>';
+}
+document.getElementById('atlasQ').oninput = renderAtlas; renderAtlas();
+
+/* ---------- glossary ---------- */
+const gloss = [
+  ['Allele','One of the versions of a gene; you carry two of most genes, one from each parent.',0],
+  ['Amplicon','The stretch of DNA that a PCR copies.',0],
+  ['Clonality','Whether a population of lymphocytes comes from one cell (clonal) or many (polyclonal).',1],
+  ['Copy number variation (CNV)','A gain or loss of a segment of DNA.',1],
+  ['Ct (cycle threshold)','The PCR cycle where fluorescence crosses the threshold; lower means more target.',1],
+  ['Exon','The part of a gene that is kept in the mature RNA and usually codes protein.',0],
+  ['FFPE','Formalin-fixed, paraffin-embedded tissue: the standard pathology block.',1],
+  ['FISH','Fluorescence in situ hybridization: fluorescent probes count or locate DNA segments in cells on a slide.',1],
+  ['Frameshift','An insertion or deletion that shifts the reading frame, usually ending in an early stop.',0],
+  ['Fusion','Two genes joined by a rearrangement, written GENE1::GENE2.',1],
+  ['Germline variant','Present from conception in every cell and heritable.',1],
+  ['Hotspot','A codon that is mutated far more often than chance, such as BRAF V600.',0],
+  ['Lines of Blaschko','Patterns on the skin that trace embryonic cell migration; mosaic disorders follow them.',0],
+  ['Loss of heterozygosity (LOH)','Loss of the remaining normal allele, often the second hit in a tumor suppressor.',1],
+  ['Macrodissection','Scraping only the marked tumor area from a slide to enrich tumor DNA.',0],
+  ['MAPK pathway','The RAS, RAF, MEK, ERK signaling chain; BRAF and NRAS variants switch it on.',1],
+  ['Missense','A single base change that swaps one amino acid.',0],
+  ['Mosaicism','A variant present in only some of the body\'s cells, from an early developmental event.',1],
+  ['NGS','Next-generation sequencing: millions of DNA fragments read in parallel.',1],
+  ['Oncogene','A gene that drives growth when activated; one hit is enough.',1],
+  ['PCR','Polymerase chain reaction: repeated cycles that copy a target DNA segment.',1],
+  ['Pharmacogenomics','How inherited variants change drug response or toxicity.',1],
+  ['Pseudoclonality','A false clonal-looking PCR result from too few lymphocytes in the sample.',0],
+  ['RT-PCR','Reverse transcription PCR: RNA is copied to DNA, then amplified.',0],
+  ['Sanger sequencing','Fragment-by-fragment sequencing read as a chromatogram.',0],
+  ['Somatic variant','Acquired after conception in some cells, such as a tumor; not inherited.',1],
+  ['TMB','Tumor mutational burden: mutations per megabase of DNA; high in UV-driven skin cancers.',1],
+  ['Tumor suppressor','A gene that restrains growth; both copies must be lost.',1],
+  ['UV signature','C>T changes at neighboring pyrimidines, sometimes CC>TT, left by ultraviolet light.',1],
+  ['VAF','Variant allele fraction: the share of sequencing reads that carry a variant.',1],
+  ['VUS','Variant of uncertain significance: not enough evidence to call it harmful or harmless.',1]
+];
+function renderGl(){
+  const q = document.getElementById('glQ').value.toLowerCase();
+  document.getElementById('gl').innerHTML = gloss.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<dt class="${g[2]?'core':''}">${g[0]}</dt><dd>${g[1]}</dd>`).join('');
+}
+document.getElementById('glQ').oninput = renderGl; renderGl();
+
+/* ---------- search ---------- */
+const sbox = document.getElementById('search'), sq = document.getElementById('sq'), sres = document.getElementById('sres');
+const index = [];
+document.querySelectorAll('section.stop').forEach(s => {
+  const k = s.querySelector('.kicker')?.textContent || '';
+  index.push({t:k, sub:s.querySelector('h1,h2')?.textContent||'', href:'#'+s.id, body:s.textContent.toLowerCase()});
+  s.querySelectorAll('h3').forEach(h => { if(!h.id) h.id = s.id+'-'+Math.random().toString(36).slice(2,7); index.push({t:h.textContent, sub:k, href:'#'+h.id, body:h.textContent.toLowerCase()}); });
+});
+atlas.forEach(a => index.push({t:a[0], sub:'Atlas · '+a[1], href:'#sC', body:a.join(' ').toLowerCase(), atlas:a[0]}));
+gloss.forEach(g => index.push({t:g[0], sub:'Glossary', href:'#sE', body:(g[0]+' '+g[1]).toLowerCase(), gl:g[0]}));
+let sel = 0, hits = [];
+function runSearch(){
+  const q = sq.value.trim().toLowerCase();
+  hits = q ? index.filter(x => x.t.toLowerCase().includes(q) || x.body.includes(q)).slice(0,30) : index.filter(x=>x.href.length<5);
+  sel = 0; draw();
+}
+function draw(){ sres.innerHTML = hits.map((h,i)=>`<a href="${h.href}" class="${i===sel?'sel':''}" data-i="${i}">${h.t}<br><small>${h.sub}</small></a>`).join('') || '<p class="counter">No results.</p>';
+  sres.querySelectorAll('a').forEach(a => a.onclick = () => go(hits[+a.dataset.i])); }
+function go(h){ closeS(); if(h.atlas){document.getElementById('atlasQ').value=h.atlas;cat='All';renderAtlas();} if(h.gl){document.getElementById('glQ').value=h.gl;renderGl();} location.hash = h.href; }
+function openS(){ sbox.classList.add('open'); sq.value=''; runSearch(); setTimeout(()=>sq.focus(),20); }
+function closeS(){ sbox.classList.remove('open'); }
+document.getElementById('searchBtn').onclick = openS;
+sq.oninput = runSearch;
+sbox.onclick = e => { if(e.target===sbox) closeS(); };
+document.addEventListener('keydown', e => {
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openS(); return; }
+  if(sbox.classList.contains('open')){
+    if(e.key==='Escape') closeS();
+    else if(e.key==='ArrowDown'){ e.preventDefault(); sel=Math.min(hits.length-1,sel+1); draw(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sel=Math.max(0,sel-1); draw(); }
+    else if(e.key==='Enter' && hits[sel]){ e.preventDefault(); go(hits[sel]); }
+    return;
+  }
+  if(e.key==='Escape') drawer.classList.remove('open');
+  if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const ids = [...document.querySelectorAll('section.stop')].map(s=>s.id);
+  const cur = ids.findIndex(id => document.querySelector('nav.side a.active')?.getAttribute('href')==='#'+id);
+  if(e.key==='ArrowRight' && cur<ids.length-1){ location.hash='#'+ids[cur+1]; }
+  if(e.key==='ArrowLeft' && cur>0){ location.hash='#'+ids[cur-1]; }
+});
+
+/* ---------- active nav ---------- */
+const links = [...document.querySelectorAll('nav.side a')];
+const obs = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id)); } }), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section.stop').forEach(s=>obs.observe(s));
+
+refreshDone();
+})();
+</script>
+</body>
+</html>
